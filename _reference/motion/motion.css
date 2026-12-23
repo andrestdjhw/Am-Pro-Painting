@@ -1,0 +1,113 @@
+/* AM PRO Painting · animaciones (BRIEF 8b) · CSS + JS simple, sin librerías */
+:root{--ease-out:cubic-bezier(.2,.7,.2,1);--ease-pop:cubic-bezier(.34,1.56,.64,1)}
+
+/* 1. Entrada del hero (texto en cascada; la foto NO se anima: LCP) */
+.m-hero{opacity:0;translate:0 24px;animation:mUp .7s var(--ease-out) forwards}
+@keyframes mUp{to{opacity:1;translate:0 0}}
+
+/* 2. "Wet edge": barra naranja que pinta de izquierda a derecha bajo la palabra clave del H1 */
+.wet{position:relative;white-space:nowrap}
+.wet::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.16em;background:var(--action,#2F5BEA);transform:scaleX(0);transform-origin:left;animation:mWipe .9s var(--ease-out) .65s forwards;z-index:-1}
+@keyframes mWipe{to{transform:scaleX(1)}}
+
+/* 3. Hoja de alcance: entra y las palomitas se marcan una por una */
+.scope{animation:mSheet .8s var(--ease-out) .35s both}
+@keyframes mSheet{from{opacity:0;translate:0 30px;rotate:1.5deg}to{opacity:1;translate:0 0;rotate:0deg}}
+.scope .tick{scale:0;transition:scale .35s var(--ease-pop)}
+.scope.ticked .tick{scale:1}
+
+/* 4. Chips de camino: suben en abanico; al pasar el mouse se levantan y la franja crece */
+.chip{transition:translate .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.chip .band{transition:height .35s var(--ease-out)}
+.chip:hover{translate:0 -6px;box-shadow:0 18px 40px -18px rgba(17,22,20,.35)}
+.chip:hover .band{height:84px}
+.chips.rvg .chip{opacity:0;translate:0 40px;rotate:-2deg;transition:opacity .6s var(--ease-out),translate .6s var(--ease-out),rotate .6s var(--ease-out)}
+.chips.rvg .chip:nth-child(2){rotate:-.5deg}.chips.rvg .chip:nth-child(3){rotate:.5deg}.chips.rvg .chip:nth-child(4){rotate:2deg}
+.chips.rvg.in .chip{opacity:1;translate:0 0;rotate:0deg}
+
+/* 5. Aparición al hacer scroll */
+.rv{opacity:0;translate:0 24px;transition:opacity .6s var(--ease-out),translate .6s var(--ease-out)}
+.rv.in{opacity:1;translate:0 0}
+
+/* 6. Línea de tiempo del proceso: la línea se llena y los números se encienden */
+.steps .fill{transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease-out)}
+.steps.in .fill{transform:scaleX(1)}
+.steps .num{transition:background .3s,color .3s,border-color .3s}
+.steps .step.on .num{background:var(--action,#2F5BEA);color:var(--on-action,#fff);border-color:var(--action,#2F5BEA)}
+.vsteps .vfill{transform:scaleY(0);transform-origin:top;transition:transform 1.6s var(--ease-out)}
+.vsteps.in .vfill{transform:scaleY(1)}
+
+/* 7. Antes / después: el divisor se asoma solo una vez para enseñar que se arrastra */
+.ba .handle{transition:left .05s linear}
+.ba.hint .after{animation:mHint 1.6s var(--ease-out) .2s}
+.ba.hint .handle{animation:mHintH 1.6s var(--ease-out) .2s}
+@keyframes mHint{0%,100%{clip-path:inset(0 0 0 50%)}40%{clip-path:inset(0 0 0 38%)}70%{clip-path:inset(0 0 0 58%)}}
+@keyframes mHintH{0%,100%{left:50%}40%{left:38%}70%{left:58%}}
+
+/* 8. Muestras de epóxico: la que tiene el mouse se ensancha */
+.swatches .sw{transition:flex-grow .5s var(--ease-out),filter .3s}
+.swatches:hover .sw{filter:saturate(.7) brightness(.85)}
+.swatches .sw:hover{flex-grow:2.2;filter:none}
+
+/* 9. Botones */
+.btn{transition:translate .15s,box-shadow .2s,background .2s}
+.btn:hover{box-shadow:0 8px 20px -8px rgba(17,22,20,.45)}
+.btn:active{translate:0 2px}
+.btn .arr{display:inline-block;transition:translate .25s var(--ease-out)}
+.btn:hover .arr,.lnk:hover .arr{translate:4px 0}
+
+/* 10. Navbar se encoge */
+.nav{transition:padding .3s var(--ease-out),box-shadow .3s}
+.nav.shrink{padding-top:10px;padding-bottom:10px;box-shadow:0 6px 24px -12px rgba(17,22,20,.35)}
+
+/* 11. Botón del chatbot: dos pulsos a los 4 s */
+.chat{animation:mPulse 1.2s ease-out 4s 2}
+@keyframes mPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--action,#2F5BEA) 55%,transparent)}100%{box-shadow:0 0 0 18px color-mix(in srgb,var(--action,#2F5BEA) 0%,transparent)}}
+
+/* 12. v2: las dos puertas del hero entran desde los lados */
+.door-l{animation:mDoorL .8s var(--ease-out) .15s both}
+.door-r{animation:mDoorR .8s var(--ease-out) .25s both}
+@keyframes mDoorL{from{opacity:0;translate:-40px 0}to{opacity:1;translate:0 0}}
+@keyframes mDoorR{from{opacity:0;translate:40px 0}to{opacity:1;translate:0 0}}
+.door{transition:flex-grow .5s var(--ease-out)}
+.doors:hover .door{flex-grow:1}.doors .door:hover{flex-grow:1.25}
+
+/* 13. v2: pestañas de la hoja de alcance (cambio con fundido) */
+.tabpane{transition:opacity .35s var(--ease-out),translate .35s var(--ease-out)}
+.tabpane[hidden]{display:block!important;position:absolute;opacity:0;translate:0 10px;pointer-events:none;visibility:hidden}
+
+
+/* ===================== v3 "Project file" ===================== */
+/* 14. H1 por líneas: cada línea sube desde abajo de una máscara */
+.v3 .hero h1.m-hero{opacity:1;translate:none;animation:none}
+.v3 .hero h1 .ln > span{translate:0 105%;animation:mLine .9s var(--ease-out) forwards}
+.v3 .hero h1 .ln:nth-child(2) > span{animation-delay:.12s}
+@keyframes mLine{to{translate:0 0}}
+/* 15. Iniciador de cotización entra desde la derecha */
+.v3 .qs{animation:mQs .8s var(--ease-out) .45s both}
+@keyframes mQs{from{opacity:0;translate:40px 0}to{opacity:1;translate:0 0}}
+.v3 .qs .bar i{transition:width .5s var(--ease-out)}
+/* 16. Marquee de ciudades (40 s por vuelta; se pausa con el mouse) */
+.marq .track{animation:mMarq 40s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+@keyframes mMarq{to{translate:-50% 0}}
+/* 17. Pin del mapa: pulso */
+@keyframes mPing{0%{opacity:.8;scale:1}100%{opacity:0;scale:1.6}}
+/* 18. Footer: wordmark gigante sube */
+.ft .big.rv{translate:0 60px}
+.ft .big.rv.in{translate:0 0}
+/* 19. Reporte de cierre: palomitas en secuencia y firma que se escribe (en el HTML: .ri.done, .report.signed) */
+/* 20. Lista de servicios: la imagen sigue al cursor (.peek) */
+.v3 .nav{transition:top .3s,background .3s,padding .3s,color .3s,box-shadow .3s}
+
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .m-hero,.rv,.chips.rvg .chip{opacity:1!important;translate:none!important;rotate:none!important}
+ .wet::after{transform:scaleX(1)}
+ .scope .tick{scale:1}
+ .steps .fill,.vsteps .vfill{transform:none}
+ .v3 .hero h1 .ln > span{translate:none}
+ .ri .cb{background:var(--action);color:var(--on-action)}
+ .report .sig .line i{clip-path:none}
+ .s3{opacity:1}
+}

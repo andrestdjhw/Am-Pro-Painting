@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AM PRO Painting — Home v1 "Scope sheet" (mockup 828)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="motion/motion.css">
+<script>
+/* SOLO MOCKUP: selector de paleta (no va en producción). Cambiar con ?p=n|a|b|c|d|e */
+window.PALETTES={
+ n:{name:'N · Neutro (antes del branding)',brand:'#24282B','brand-2':'#50575C',action:'#111416','on-action':'#FFFFFF','action-deep':'#111416',ink:'#111416',surface:'#F2F2F0',tint:'#D9DBDC',muted:'#5F6569',line:'#D8D9D6'},
+ a:{name:'A · Uniforme evolucionado',brand:'#0F3D2E','brand-2':'#1E6B47',action:'#E2611B','on-action':'#111614','action-deep':'#B4470F',ink:'#111614',surface:'#F5F3EE',tint:'#CFE3D6',muted:'#5A635E',line:'#DAD6CC'},
+ b:{name:'B · Graphite & Cobalt',brand:'#1B2430','brand-2':'#33455E',action:'#2F5BEA','on-action':'#FFFFFF','action-deep':'#2448C2',ink:'#0E1116',surface:'#F4F5F7',tint:'#D6DEF0',muted:'#59616E',line:'#D9DDE3'},
+ c:{name:'C · Navy & Brass',brand:'#14263D','brand-2':'#2C4A6B',action:'#D9A441','on-action':'#10151C','action-deep':'#8A6116',ink:'#10151C',surface:'#F7F4EE',tint:'#D9E2EC',muted:'#5B6470',line:'#DED8CC'},
+ d:{name:'D · Clay & Charcoal',brand:'#2B2522','brand-2':'#6B4A3A',action:'#C2502F','on-action':'#FFFFFF','action-deep':'#A3402B',ink:'#1A1614',surface:'#F6F1EA',tint:'#EAD9CC',muted:'#6A5F58',line:'#E2D8CC'},
+ e:{name:'E · Deep Teal & Sun',brand:'#0E3B43','brand-2':'#1F6F78',action:'#F2B705','on-action':'#0E1A1C','action-deep':'#8C6A00',ink:'#0E1A1C',surface:'#F3F6F5',tint:'#CFE5E3',muted:'#55625F',line:'#D5DEDC'}
+};
+(function(){var q=new URLSearchParams(location.search),k=q.get('p')||localStorage.getItem('ampro-p')||'b';window.setPal=function(k){var p=PALETTES[k];if(!p)return;for(var v in p){if(v!=='name')document.documentElement.style.setProperty('--'+v,p[v]);}localStorage.setItem('ampro-p',k);document.documentElement.dataset.p=k;var s=document.getElementById('palsw');if(s)s.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k);});};setPal(k);
+document.addEventListener('DOMContentLoaded',function(){if(q.get('shot'))return;var d=document.createElement('div');d.id='palsw';d.innerHTML='<span>Paleta (solo mockup)</span>'+Object.keys(PALETTES).map(function(x){var p=PALETTES[x];return '<button data-k="'+x+'" title="'+p.name+'"><i style="background:'+p.brand+'"></i><i style="background:'+p.action+'"></i>'+x.toUpperCase()+'</button>';}).join('');document.body.appendChild(d);d.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setPal(b.dataset.k);});setPal(document.documentElement.dataset.p);});})();
+</script>
+<style>#palsw{position:fixed;left:16px;bottom:16px;z-index:999;background:#fff;border:1px solid #ccc;border-radius:8px;padding:8px;display:flex;gap:6px;align-items:center;font:600 12px system-ui;box-shadow:0 8px 24px rgba(0,0,0,.2)}#palsw span{margin-right:4px;color:#555}#palsw button{border:1px solid #ddd;background:#fff;border-radius:5px;padding:4px 7px;cursor:pointer;display:flex;gap:2px;align-items:center;font:700 12px system-ui}#palsw button.on{outline:2px solid #111}#palsw i{width:10px;height:14px;display:inline-block}@media(max-width:820px){#palsw{bottom:76px}}</style>
+<style>
+:root{--brand:#1B2430;--brand-2:#33455E;--action:#2F5BEA;--on-action:#FFFFFF;--action-deep:#2448C2;--ink:#0E1116;--surface:#F4F5F7;--tint:#D6DEF0;--muted:#59616E;--line:#D9DDE3;--d:"Bricolage Grotesque",system-ui,sans-serif;--s:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--s);color:var(--ink);background:var(--surface);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.04}
+h2{font-size:clamp(32px,3.6vw,52px);font-weight:800}
+h3{font-size:24px;font-weight:700}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.ph{background:repeating-linear-gradient(135deg,#cfccc4 0 14px,#d7d4cc 14px 28px);display:flex;align-items:flex-end;padding:14px;color:#4b514d;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:6px;font-weight:700;font-size:16px;cursor:pointer;border:1.5px solid transparent}
+.b-sig{background:var(--action);color:var(--on-action)}.b-sig:hover{filter:brightness(1.08)}
+.b-out{border-color:var(--ink);color:var(--ink)}.b-out-w{border-color:#fff;color:#fff}
+.lnk{font-weight:700;color:var(--brand-2);border-bottom:2px solid currentColor;padding-bottom:2px}
+.ok{width:20px;height:20px;border-radius:4px;background:var(--brand-2);color:#fff;display:inline-grid;place-items:center;font-size:13px;font-weight:800;line-height:1;flex:none;margin-top:3px}
+/* top bar + nav */
+.top{background:var(--ink);color:#cfd3d0;font-size:13px}
+.top .wrap{display:flex;justify-content:space-between;height:40px;align-items:center}
+.top span{margin-right:22px}.top b{color:#fff;font-weight:600}
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:18px 0}
+.nav .wrap{display:flex;align-items:center;gap:34px}
+.logo{display:flex;flex-direction:column;line-height:.9}
+.logo b{font-family:var(--d);font-weight:800;font-size:28px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo b i{width:10px;height:10px;background:var(--action);display:inline-block}
+.logo small{font-size:10.5px;font-weight:700;letter-spacing:.42em;color:var(--brand-2);margin-top:4px}
+.menu{display:flex;gap:26px;font-weight:600;font-size:15px;margin-left:12px}
+.menu a:after{content:"";}
+.nav .tel{margin-left:auto;font-weight:700;font-size:15px}
+/* hero */
+.hero{padding:64px 0 0;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:start}
+.hero-copy .lbl{color:var(--brand-2);display:flex;align-items:center;gap:10px}
+.hero-copy .lbl:before{content:"";width:28px;height:2px;background:var(--brand-2)}
+.hero h1{font-size:clamp(46px,5vw,70px);font-weight:800;margin:20px 0 22px;isolation:isolate}
+.hero p.lead{font-size:20px;color:#2d3430;max-width:560px}
+.hero .cta{display:flex;gap:14px;margin:30px 0 16px}
+.hero .lic{font-size:13px;color:var(--muted);font-weight:600}
+.hero-vis{position:relative;height:560px}
+.hero-vis .ph{position:absolute;inset:0 0 40px 60px;border-radius:8px;align-items:flex-start;justify-content:flex-end}
+.scope{position:absolute;left:0;bottom:0;width:360px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 30px 60px -30px rgba(17,22,20,.45);padding:22px 24px}
+.scope header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:12px}
+.scope header .lbl{color:var(--muted);font-size:11px}
+.scope header em{font-style:normal;font-size:11px;font-weight:700;background:var(--tint);color:var(--brand);padding:3px 8px;border-radius:3px}
+.scope li{list-style:none;display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #eeebe4;font-size:15px}
+.scope li b{display:block;font-weight:700}.scope li span{color:var(--muted);font-size:14px}
+.scope footer{font-size:13px;font-weight:600;color:var(--action-deep);margin-top:12px}
+/* chips */
+.paths{padding:64px 0 0}
+.paths .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+.paths h2{font-size:30px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-height:250px}
+.chip .band{height:64px;display:flex;align-items:flex-end;justify-content:space-between;padding:10px 16px;color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em}
+.chip .body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.chip h3{font-size:22px;margin-bottom:8px}.chip p{font-size:15px;color:var(--muted);flex:1}
+.chip .go{font-weight:700;font-size:14px;margin-top:14px;color:var(--ink)}
+/* trust */
+.trust{margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.trust ul{display:flex;justify-content:space-between;list-style:none;padding:20px 0;gap:14px}
+.trust li{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14.5px}
+.trust li i{width:30px;height:30px;border:1.5px solid var(--brand-2);border-radius:50%;display:grid;place-items:center;color:var(--brand-2);font-style:normal;font-size:13px}
+/* sections */
+section{padding:100px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+.sec-h .lbl{color:var(--action-deep);display:block;margin-bottom:14px}
+.sec-h p{max-width:440px;color:var(--muted)}
+/* reviews */
+.revs{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px}
+.rev-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px}
+.rev-card .st{color:var(--action);letter-spacing:3px;font-size:16px}
+.rev-card p{margin:14px 0 18px;font-size:16px}
+.rev-card small{font-size:13px;color:var(--muted);font-weight:600}
+.rev-card.big{background:var(--brand);color:#fff;border:0}
+.rev-card.big p{font-family:var(--d);font-size:26px;line-height:1.2;font-weight:700}
+.rev-card.big small{color:var(--tint)}
+.rev-foot{display:flex;justify-content:space-between;margin-top:22px;font-size:14px;color:var(--muted)}
+/* two */
+.two{display:grid;grid-template-columns:1fr 1fr;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.two > div{padding:52px 48px}
+.two .home{background:#fff}.two .prop{background:var(--brand);color:#fff}
+.two .lbl{display:block;margin-bottom:14px;color:var(--brand-2)}.two .prop .lbl{color:var(--action)}
+.two h3{font-size:34px;margin-bottom:16px}
+.two p{color:#3a423e;margin-bottom:22px}.two .prop p{color:var(--tint)}
+.feat{list-style:none;display:grid;gap:10px;margin-bottom:28px}
+.feat li{display:flex;gap:12px;font-weight:600}
+.two .prop .ok{background:var(--action);color:var(--on-action)}
+.two .prop .lnk{color:#fff}
+/* steps */
+.howsec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.steps .rail{position:absolute;left:28px;right:28px;top:27px;height:3px;background:var(--line)}
+.steps .fill{position:absolute;inset:0;background:var(--action)}
+.step{position:relative}
+.num{width:56px;height:56px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-family:var(--d);font-weight:800;font-size:20px;color:var(--muted);margin-bottom:22px;position:relative}
+.step h3{font-size:21px;margin-bottom:8px}.step p{font-size:15px;color:var(--muted)}
+/* epoxy */
+.epoxy{background:var(--ink);color:#fff}
+.epoxy .sec-h .lbl{color:var(--action)}.epoxy .sec-h p{color:#b9c0bc}
+.swatches{display:flex;gap:12px;height:360px}
+.sw{flex:1;border-radius:6px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;min-width:0}
+.sw:before{content:"";position:absolute;inset:0;opacity:.95}
+.sw.flake:before{background:radial-gradient(circle at 20% 30%,#8e8a82 2px,transparent 3px) 0 0/14px 14px,radial-gradient(circle at 60% 70%,#2d2f2e 2px,transparent 3px) 0 0/11px 11px,radial-gradient(circle,#c9c4b8 1.5px,transparent 2.5px) 0 0/9px 9px,#5d5f5c}
+.sw.quartz:before{background:radial-gradient(circle,#b9b2a3 1px,transparent 1.6px) 0 0/5px 5px,radial-gradient(circle,#6f6a61 1px,transparent 1.6px) 2px 2px/6px 6px,#8d877c}
+.sw.metal:before{background:linear-gradient(115deg,#1a3a33,#3c7a69 30%,#173029 48%,#5f9c8a 66%,#122a24)}
+.sw.solid:before{background:#7d8580}
+.sw:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(10,14,12,.85))}.sw > *{position:relative;z-index:1}.sw h3{font-size:26px}.sw p{font-size:14px;color:#e6e9e7;max-width:260px}
+.sw .lbl{color:#fff;opacity:.8;margin-bottom:6px}
+.epoxy .row{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.epoxy .row p{color:#b9c0bc;font-size:14px}
+/* projects */
+.projs{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:18px}
+.proj{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.proj .meta{padding:18px 20px}
+.proj .meta .lbl{color:var(--brand-2);font-size:11px}
+.proj h3{font-size:20px;margin:6px 0}.proj p{font-size:14px;color:var(--muted)}
+.proj.first{grid-row:span 2}
+.ba{position:relative;height:430px;cursor:ew-resize;user-select:none;touch-action:none}
+.ba .before,.ba .after{position:absolute;inset:0;border-radius:0}
+.ba .before{background:repeating-linear-gradient(135deg,#bdb6a8 0 14px,#c6bfb1 14px 28px)}
+.ba .after{background:repeating-linear-gradient(135deg,#cfd8d2 0 14px,#d9e1dc 14px 28px);clip-path:inset(0 0 0 50%)}
+.ba .tag{position:absolute;top:14px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;padding:5px 9px;border-radius:3px}
+.ba .tag.l{left:14px}.ba .tag.r{right:14px;background:var(--action);color:var(--on-action)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;translate:-50% 0}
+.ba .handle:after{content:"‹ ›";position:absolute;top:50%;left:50%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ba .cap{position:absolute;bottom:14px;left:14px;font-size:12px;font-weight:600;color:#3d4440}
+.proj .ph{height:190px;border-radius:0}
+/* brands */
+.brands{display:flex;align-items:center;gap:46px;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--d);font-weight:700;font-size:22px;color:#7c837f}
+.brands .lbl{font-family:var(--s);font-size:12px;color:var(--muted);margin-right:6px}
+.brands .sep{width:1px;height:30px;background:var(--line)}
+/* area */
+.areawrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.area{list-style:none;columns:2;column-gap:36px;margin:26px 0}
+.area li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-weight:600;break-inside:avoid}
+.area li span{color:var(--muted);font-weight:500}
+.area li.home{color:var(--action-deep)}
+.note{font-size:13px;color:var(--muted)}
+.map{height:440px;position:relative}
+.map .ring{position:absolute;border:1.5px dashed var(--brand-2);border-radius:50%;left:50%;top:50%;translate:-50% -50%}
+.map .pin{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--action);color:var(--on-action);font-weight:800;font-size:12px;padding:6px 10px;border-radius:4px}
+/* faq */
+.faqw{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.fq{border-bottom:1px solid var(--line);padding:22px 0}
+.fq h3{font-size:20px;display:flex;justify-content:space-between}
+.fq h3:after{content:"+";color:var(--action-deep)}
+.fq p{color:var(--muted);margin-top:10px;font-size:16px}
+.fq.open h3:after{content:"–"}
+/* cta */
+.cta-sec{background:var(--brand);color:#fff;padding:90px 0}
+.cta-sec .wrap{display:grid;grid-template-columns:1fr 460px;gap:64px;align-items:center}
+.cta-band h2{font-size:54px}.cta-band p{color:var(--tint);font-size:19px;margin:20px 0 30px;max-width:520px}
+.cta-band .cta{display:flex;gap:14px}
+.form{background:#fff;color:var(--ink);border-radius:8px;padding:28px}
+.form h3{font-size:22px;margin-bottom:16px}
+.f{border:1px solid var(--line);border-radius:5px;height:46px;padding:0 14px;display:flex;align-items:center;color:#8a908c;font-size:14px;margin-bottom:10px}
+.f.sel:after{content:"▾";margin-left:auto}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .btn{width:100%;justify-content:center;margin-top:6px}
+.form small{display:block;font-size:12px;color:var(--muted);margin-top:10px}
+/* footer */
+footer.ft{background:var(--ink);color:#b9c0bc;padding:70px 0 26px;font-size:14px}
+.ft .cols{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:32px}
+.ft h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.ft li{list-style:none;margin-bottom:8px}
+.ft .logo b{color:#fff}.ft .logo small{color:var(--tint)}
+.ft .base{display:flex;justify-content:space-between;border-top:1px solid #2a312e;margin-top:46px;padding-top:20px;font-size:13px}
+.ft .base b{color:#fff}
+.chat{position:fixed;right:26px;bottom:26px;width:60px;height:60px;border-radius:50%;background:var(--action);display:grid;place-items:center;font-size:24px;z-index:60;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.mbar{display:none}
+/* mobile */
+@media (max-width:820px){
+ body{font-size:16px}.wrap{padding:0 20px}
+ .top,.menu,.nav .tel,.nav .b-sig{display:none}
+ .nav{padding:12px 0}.nav .wrap{justify-content:space-between}.nav .wrap:after{content:"☰";font-size:24px}
+ .logo b{font-size:23px}
+ .hero{padding:28px 0 0}.hero .wrap{grid-template-columns:1fr;gap:28px}
+ .hero h1{font-size:42px;margin:14px 0 16px}.hero p.lead{font-size:17px}
+ .hero .cta{flex-direction:column;margin:22px 0 12px}.hero .btn{justify-content:center}
+ .hero-vis{height:430px}.hero-vis .ph{inset:0 0 120px 0}.scope{width:auto;right:14px;left:14px;padding:16px 18px}.scope li{padding:6px 0;font-size:14px}.scope li span{font-size:13px}
+ .paths{padding-top:44px}.paths .head{display:block}.paths h2{font-size:26px}
+ .chips{grid-template-columns:1fr 1fr;gap:12px}.chip{min-height:200px}.chip h3{font-size:18px}.chip p{font-size:13.5px}.chip .band{height:44px}
+ .trust ul{flex-wrap:wrap;justify-content:flex-start}.trust li{width:calc(50% - 8px);font-size:13px}
+ section{padding:64px 0}.sec-h{display:block}.sec-h p{margin-top:14px}
+ h2{font-size:34px}
+ .revs,.two,.projs,.areawrap,.faqw,.cta-sec .wrap{grid-template-columns:1fr}
+ .two > div{padding:34px 24px}.two h3{font-size:28px}
+ .steps{grid-template-columns:1fr;gap:18px}.steps .rail{left:27px;right:auto;top:28px;bottom:28px;width:3px;height:auto}.steps .fill{transform-origin:top}
+ .step{display:grid;grid-template-columns:56px 1fr;gap:16px}.num{margin:0}
+ .swatches{flex-direction:column;height:auto}.sw{min-height:150px}
+ .epoxy .row{flex-direction:column;align-items:flex-start;gap:16px}
+ .proj.first{grid-row:auto}.ba{height:300px}
+ .brands{flex-wrap:wrap;gap:18px 28px;font-size:18px}.brands .sep{display:none}
+ .area{columns:1}.map{height:280px}
+ .cta-band h2{font-size:38px}.cta-band .cta{flex-direction:column}
+ .ft .cols{grid-template-columns:1fr 1fr}.ft .base{flex-direction:column;gap:8px;padding-bottom:70px}
+ .chat{bottom:84px;right:16px;width:52px;height:52px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);padding:10px;gap:10px}
+ .mbar .btn{justify-content:center;height:48px}
+}
+</style></head>
+<body>
+<div class="top"><div class="wrap"><div><span>📞 <b>(951) 564-9466</b></span><span>Office (951) 564-9467</span><span>estimates@ampropaintinginc.com</span><span>916 Regency St., Perris, CA</span></div><div><span><b>CSLB Lic. #1073940</b></span><span>Se habla español</span><span>f · ig · yelp</span></div></div></div>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#"><b>AM PRO<i></i></b><small>PAINTING</small></a>
+ <nav class="menu"><a>Residential ▾</a><a>Commercial ▾</a><a>Epoxy Floors ▾</a><a>Projects</a><a>About</a><a>Contact</a></nav>
+ <a class="tel">(951) 564-9466</a><a class="btn b-sig">Free Estimate</a>
+</div></header>
+
+<section class="hero" style="padding-bottom:0"><div class="wrap">
+ <div class="hero-copy">
+  <span class="lbl">Perris, CA · Serving Riverside County since 2020</span>
+  <h1>Homes and properties painted to a <span class="wet">written scope.</span></h1>
+  <p class="lead">AM PRO Painting is a family-owned, licensed painting contractor based in Perris. Before the first coat, you get it in writing: what we protect, what we repair, what we finish and how we hand it back.</p>
+  <div class="cta"><a class="btn b-sig">Get a Free Estimate <span class="arr">→</span></a><a class="btn b-out">Call (951) 564-9466</a></div>
+  <p class="lic">CSLB Lic. #1073940 · Licensed &amp; Bonded</p>
+ </div>
+ <div class="hero-vis">
+  <div class="ph">Foto real: exterior terminado, casa de 2 pisos, Riverside County</div>
+  <div class="scope">
+   <header><span class="lbl">Scope sheet — every project</span><em>IN WRITING</em></header>
+   <ul>
+    <li><span class="ok tick">✓</span><div><b>Protected</b><span>Floors, furniture, fixtures, landscaping</span></div></li>
+    <li><span class="ok tick">✓</span><div><b>Repaired</b><span>Drywall, texture, wood rot, stucco cracks</span></div></li>
+    <li><span class="ok tick">✓</span><div><b>Finished</b><span>Products, sheen and colors listed by area</span></div></li>
+    <li><span class="ok tick">✓</span><div><b>Signed off</b><span>Final walk-through with you</span></div></li>
+   </ul>
+   <footer>Changes only with your written approval.</footer>
+  </div>
+ </div>
+</div></section>
+
+<div class="paths"><div class="wrap">
+ <div class="head"><h2>Where are we painting?</h2><span class="lbl" style="color:var(--muted)">Choose your path</span></div>
+ <div class="chips">
+  <a class="chip"><div class="band" style="background:var(--brand)"><span>01</span><span>HOMES</span></div><div class="body"><h3>I own a home</h3><p>Interior, exterior, cabinets and repairs. Free in-home estimate and color consultation.</p><span class="go">Residential painting →</span></div></a>
+  <a class="chip"><div class="band" style="background:var(--brand-2)"><span>02</span><span>PROPERTIES</span></div><div class="body"><h3>I manage a property</h3><p>Apartment turns, common areas and phased HOA repaints with a documented handoff.</p><span class="go">Commercial painting →</span></div></a>
+  <a class="chip"><div class="band" style="background:var(--ink)"><span>03</span><span>BUSINESS</span></div><div class="body"><h3>I run a business</h3><p>Offices, retail and warehouse repaints scheduled around your hours.</p><span class="go">Property repaints →</span></div></a>
+  <a class="chip"><div class="band" style="background:var(--action);color:var(--on-action)"><span>04</span><span>FLOORS</span></div><div class="body"><h3>I need an epoxy floor</h3><p>Flake, quartz, metallic and solid color systems for garages and commercial spaces.</p><span class="go">Epoxy floors →</span></div></a>
+ </div>
+</div></div>
+
+<div class="trust"><div class="wrap"><ul>
+ <li><i>✓</i>CSLB Lic. #1073940</li><li><i>✓</i>Licensed &amp; Bonded</li><li><i>✓</i>Insured crews</li><li><i>✓</i>2-year written warranty on painting</li><li><i>✓</i>Free estimates &amp; color consultations</li><li><i>✓</i>Family-owned since 2020</li>
+</ul></div></div>
+
+<section><div class="wrap">
+ <div class="sec-h"><div><span class="lbl">Reviews</span><h2>What homeowners and<br>property managers say.</h2></div><p>Real reviews from Google, loaded live by the reviews widget. We never write star ratings by hand.</p></div>
+ <div class="revs">
+  <div class="rev-card big"><div class="st">★★★★★</div><p>"Reseña real de Google, palabra por palabra. La más específica sobre protección, limpieza o cumplimiento del alcance."</p><small>NOMBRE COMO APARECE · CIUDAD · GOOGLE</small></div>
+  <div class="rev-card"><div class="st">★★★★★</div><p>"Reseña real de un dueño de casa: exterior o interior, qué se reparó y cómo quedó."</p><small>NOMBRE · CIUDAD · GOOGLE</small></div>
+  <div class="rev-card"><div class="st">★★★★★</div><p>"Reseña real de un property manager o negocio, si existe. Si no, otra residencial."</p><small>NOMBRE · CIUDAD · GOOGLE</small></div>
+ </div>
+ <div class="rev-foot"><span>Trustindex widget · Google reviews</span><a class="lnk">Leave a review <span class="arr">→</span></a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="sec-h"><div><span class="lbl">01 — Who we work for</span><h2>Two kinds of clients. One standard.</h2></div></div>
+ <div class="two">
+  <div class="home"><span class="lbl">For your home</span><h3>Nothing left to guess.</h3><p>Know what gets protected, what gets repaired and what will be finished before the crew arrives. We cover floors and furniture, fix the surfaces that need it and walk every room with you at the end.</p>
+   <ul class="feat"><li><span class="ok">✓</span>Interior painting</li><li><span class="ok">✓</span>Exterior painting</li><li><span class="ok">✓</span>Cabinets &amp; stair rails</li><li><span class="ok">✓</span>Drywall &amp; texture repair</li><li><span class="ok">✓</span>Free color consultation</li></ul>
+   <a class="lnk">Explore residential painting <span class="arr">→</span></a></div>
+  <div class="prop"><span class="lbl">For your property</span><h3>A handoff you can plan around.</h3><p>A repaint your staff, residents and tenants can plan around. Each phase has a start date, a handoff, a point of contact and a sign-off you can forward to the owner or the board.</p>
+   <ul class="feat"><li><span class="ok">✓</span>Apartment turns</li><li><span class="ok">✓</span>Common areas &amp; corridors</li><li><span class="ok">✓</span>Phased HOA exteriors</li><li><span class="ok">✓</span>Retail, office &amp; warehouse repaints</li></ul>
+   <a class="lnk">Explore commercial painting <span class="arr">→</span></a></div>
+ </div>
+</div></section>
+
+<section class="howsec"><div class="wrap">
+ <div class="sec-h"><div><span class="lbl">02 — How we work</span><h2>From walk-through to sign-off.</h2></div><p>Every AM PRO project follows the same five steps, whether it is one bedroom or a building.</p></div>
+ <div class="steps"><div class="rail"><div class="fill"></div></div>
+  <div class="step"><div class="num">1</div><div><h3>Walk-through</h3><p>We visit, measure and look at the surfaces with you. Free.</p></div></div>
+  <div class="step"><div class="num">2</div><div><h3>Written scope</h3><p>Your estimate lists prep, repairs, products, colors and what is not included.</p></div></div>
+  <div class="step"><div class="num">3</div><div><h3>Prep &amp; protect</h3><p>Floors, furniture, fixtures and plants are covered before any paint is opened.</p></div></div>
+  <div class="step"><div class="num">4</div><div><h3>Paint</h3><p>Our crew applies the system in the scope. No surprises, no swapped products.</p></div></div>
+  <div class="step"><div class="num">5</div><div><h3>Walk &amp; sign-off</h3><p>We walk the finished work with you, fix the punch list and hand it back clean.</p></div></div>
+ </div>
+</div></section>
+
+<section class="epoxy"><div class="wrap">
+ <div class="sec-h"><div><span class="lbl">03 — Epoxy floor systems</span><h2>Floors specified for<br>how they are used.</h2></div><p>A garage that takes oil and tire marks and a showroom that needs to reopen on schedule need different systems. Tell us about the space and the concrete, and we will recommend flake, quartz, metallic or solid color.</p></div>
+ <div class="swatches">
+  <div class="sw flake"><span class="lbl">System 01</span><h3>Flake</h3><p>Decorative chips, textured and forgiving.</p></div>
+  <div class="sw quartz"><span class="lbl">System 02</span><h3>Quartz</h3><p>Colored quartz broadcast for a dense, durable surface.</p></div>
+  <div class="sw metal"><span class="lbl">System 03</span><h3>Metallic</h3><p>A poured, flowing finish for showrooms and living spaces.</p></div>
+  <div class="sw solid"><span class="lbl">System 04</span><h3>Solid Color</h3><p>One clean color, two coats, easy to maintain.</p></div>
+ </div>
+ <div class="row"><p>Texturas de muestra. En el sitio van fotos reales de cada sistema instalado por AM PRO.</p><a class="btn b-sig">Tell Us About Your Floor <span class="arr">→</span></a></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-h"><div><span class="lbl">04 — Projects</span><h2>Recent work in Riverside County.</h2></div><a class="lnk">See all projects <span class="arr">→</span></a></div>
+ <div class="projs">
+  <div class="proj first"><div class="ba"><div class="before"></div><div class="after"></div><span class="tag l">BEFORE</span><span class="tag r">AFTER</span><div class="handle"></div><span class="cap">Arrastra · par antes/después real, mismo encuadre</span></div>
+   <div class="meta"><span class="lbl">Exterior · Menifee</span><h3>Full exterior repaint, two-story stucco home</h3><p>Pressure wash, stucco crack repair, two coats, trim in semi-gloss.</p></div></div>
+  <div class="proj"><div class="ph">Foto: proyecto comercial con permiso</div><div class="meta"><span class="lbl">Apartment turn · Moreno Valley</span><h3>[PENDIENTE: caso real]</h3><p>Alcance en una línea.</p></div></div>
+  <div class="proj"><div class="ph">Foto: piso epóxico real</div><div class="meta"><span class="lbl">Epoxy · Perris</span><h3>[PENDIENTE: caso real]</h3><p>Alcance en una línea.</p></div></div>
+ </div>
+</div></section>
+
+<div class="wrap"><div class="brands"><span class="lbl">Paints we use</span><span>Sherwin-Williams</span><span>Dunn-Edwards</span><span>Behr</span><span>Vista Paint</span><span class="sep"></span><span>BBB</span><span>CSLB</span></div></div>
+
+<section><div class="wrap areawrap">
+ <div><div class="sec-h" style="margin-bottom:0"><div><span class="lbl">05 — Service area</span><h2>Based in Perris. Painting across Riverside County.</h2></div></div>
+  <p style="color:var(--muted);margin-top:18px">Our crews start every day from Perris, so most of the county is a short drive away.</p>
+  <ul class="area"><li class="home">Perris <span>home base</span></li><li>Menifee <span>7 mi</span></li><li>Moreno Valley <span>9 mi</span></li><li>Hemet <span>14 mi</span></li><li>Riverside <span>14 mi</span></li><li>Murrieta <span>15 mi</span></li><li>Corona <span>20 mi</span></li><li>Temecula <span>21 mi</span></li><li>Lake Elsinore</li><li>San Jacinto</li><li>Wildomar</li><li>Canyon Lake</li></ul>
+  <p class="note">Distances are straight-line from Perris. Larger commercial projects outside the county by request.</p>
+ </div>
+ <div class="map ph" style="align-items:flex-start">Mapa (Google Maps estático o SVG)
+  <div class="ring" style="width:200px;height:200px"></div><div class="ring" style="width:380px;height:380px;opacity:.5"></div><span class="pin">PERRIS</span></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap faqw">
+ <div class="sec-h" style="display:block"><span class="lbl">06 — FAQ</span><h2>Questions we hear before every estimate.</h2><p style="margin-top:16px">More answers on the <a class="lnk">FAQ page</a>.</p></div>
+ <div>
+  <div class="fq open"><h3>Are your estimates really free?</h3><p>Yes. We visit, look at the surfaces and send a written estimate at no cost and with no obligation.</p></div>
+  <div class="fq"><h3>What does the written estimate include?</h3></div>
+  <div class="fq"><h3>Are you licensed and insured?</h3></div>
+  <div class="fq"><h3>Do you work with property managers and HOAs?</h3></div>
+ </div>
+</div></section>
+
+<section class="cta-sec"><div class="wrap">
+ <div class="cta-band"><h2>Get the scope in writing before you decide.</h2><p>Tell us what you need painted. We walk the space, answer your questions and send a written estimate that lists prep, protection, products and finish. No cost, no pressure.</p><div class="cta"><a class="btn b-sig">Get a Free Estimate <span class="arr">→</span></a><a class="btn b-out-w">Call (951) 564-9466</a></div></div>
+ <div class="form"><h3>Request a free estimate</h3><div class="f sel">Project type</div><div class="f2"><div class="f">Name</div><div class="f">Phone</div></div><div class="f2"><div class="f">Email</div><div class="f">City</div></div><div class="f" style="height:80px;align-items:flex-start;padding-top:12px">Tell us about the project (optional)</div><a class="btn b-sig">Send My Request</a><small>Protected by reCAPTCHA. We reply during business hours.</small></div>
+</div></section>
+
+<footer class="ft"><div class="wrap">
+ <div class="cols">
+  <div><a class="logo"><b>AM PRO<i></i></b><small>PAINTING</small></a><p style="margin:18px 0 12px;max-width:280px">Family-owned painting contractor in Perris, CA, serving homes, properties and businesses across Riverside County.</p><p><b style="color:#fff">CSLB Lic. #1073940</b> · Licensed &amp; Bonded</p></div>
+  <div><h4>Residential</h4><ul><li>Interior Painting</li><li>Exterior Painting</li><li>Cabinet &amp; Stair Rail</li><li>Repairs &amp; Surface Prep</li><li>Color Consultation</li></ul></div>
+  <div><h4>Commercial</h4><ul><li>Apartment Turns</li><li>HOA &amp; Community</li><li>Property Repaints</li><li>Vendor Packet</li></ul></div>
+  <div><h4>Epoxy Floors</h4><ul><li>Flake</li><li>Quartz</li><li>Metallic</li><li>Solid Color</li></ul></div>
+  <div><h4>Contact</h4><ul><li>916 Regency St., Perris, CA 92571</li><li>Main (951) 564-9466</li><li>Office (951) 564-9467</li><li>Hours [PENDIENTE]</li></ul></div>
+ </div>
+ <div class="base"><span>© 2027 AM PRO Painting [nombre legal] · Privacy Policy · Terms · Cookie Settings · Service Areas</span><span>Crafted by <b>828 Marketing Solutions</b></span></div>
+</div></footer>
+<a class="chat" aria-label="Chat">💬</a>
+<div class="mbar"><a class="btn b-out">Call</a><a class="btn b-sig">Free Estimate</a></div>
+<script src="motion/motion.js"></script>
+</body></html>
